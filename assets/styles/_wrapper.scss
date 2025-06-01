@@ -1,0 +1,34 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate; // ізоляція контексту для z-index (плюс для модалок/анімованих блоків)
+  position: relative; // для абсолютного позиціонування елементів усередині
+  & {
+    min-height: 100vh; // базове значення для старих браузерів
+  }
+  @supports (height: 100dvh) {
+    & {
+      min-height: 100dvh; // сучасна одиниця, яка враховує браузерні панелі на мобільних
+    }
+  }
+  @supports (overflow: clip) {
+    overflow: clip;
+  }
+  // Притискаємо footer
+  > main {
+    flex: 1 1 auto;
+  }
+  // Фікс для слайдерів
+  > * {
+    min-width: 0;
+  }
+}
+[class*="__container"] {
+  width: 100%;
+  max-width: var(--container-max, 1200px);
+  padding-left: var(--container-padding, 15px);
+  padding-right: var(--container-padding, 15px);
+  margin-left: auto;
+  margin-right: auto;
+}

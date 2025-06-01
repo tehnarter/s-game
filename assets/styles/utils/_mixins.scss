@@ -1,0 +1,54 @@
+//Враховує найкращі сучасні практики:використання 100dvh з fallback на 100vh, а також підтримку iOS / Android браузерів.
+
+@mixin full-screen {
+  & {
+    min-height: 100vh; // базове значення для старих браузерів
+  }
+  @supports (height: 100dvh) {
+    & {
+      min-height: 100dvh; // сучасна одиниця, яка враховує браузерні панелі на мобільних
+    }
+  }
+}
+// Підключення шрифтів
+@mixin font($name, $fileName, $weight: 400, $style: normal) {
+  @font-face {
+    font-family: "#{$name}";
+    src:
+      url("@/assets/fonts/HelveticaNeue/#{$fileName}.woff2") format("woff2"),
+      url("@/assets/fonts/HelveticaNeue/#{$fileName}.woff") format("woff"),
+      url("@/assets/fonts/HelveticaNeue/#{$fileName}.ttf") format("truetype");
+    font-weight: #{$weight};
+    font-style: #{$style};
+    font-display: swap;
+  }
+}
+
+//Зручно для мобільних стилів, працює як "нижче 1024px"
+
+@mixin tablet() {
+  @media (max-width: 1023px) {
+    @content;
+  }
+}
+
+//Зручно для мобільних стилів, працює як "нижче 480px"
+@mixin mobile() {
+  @media (max-width: 479px) {
+    @content;
+  }
+}
+
+//Використовується для стилів, які потрібні тільки на пристроях з підтримкою hover, щоб уникати помилкових наведень на мобілках (особливо з :hover).
+
+@mixin hover() {
+  @media (hover: hover) {
+    @content;
+  }
+}
+
+//Універсальний міксин для анімацій типу "бігучий рядок" (@keyframes ticker має бути заданий окремо).
+
+@mixin ticker($time) {
+  animation: ticker $time linear infinite;
+}
