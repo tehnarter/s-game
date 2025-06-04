@@ -3,9 +3,9 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-  -webkit-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
+  // -webkit-user-select: none;
+  // -ms-user-select: none;
+  // user-select: none; //Забороняє користувачеві виділяти текст
   -webkit-user-drag: none;
   font-family: var(--font-main);
 

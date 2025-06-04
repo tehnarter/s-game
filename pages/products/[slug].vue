@@ -1,11 +1,9 @@
 <template>
   <div v-if="translatedProduct" class="product-wrapper">
-    <!-- SEO-заголовок -->
     <h1 class="product-title">
       <span class="text-fill">{{ translatedProduct.name }}</span>
     </h1>
 
-    <!-- Блоки огляду -->
     <div
       v-for="(block, index) in translatedProduct.review"
       :key="index"
@@ -13,38 +11,61 @@
     >
       <!-- Зображення -->
       <picture v-if="block.type === 'image'">
+        <!-- WebP версії -->
         <source
-          :srcset="`${block.src}@1x.webp 1x, ${block.src}@2x.webp 2x, ${block.src}@3x.webp 3x`"
+          :srcset="`
+      ${block.src}-480.webp 480w,
+      ${block.src}-768.webp 768w,
+      ${block.src}-1024.webp 1024w,
+      ${block.src}-1440.webp 1440w,
+      ${block.src}-1920.webp 1920w
+    `"
           type="image/webp"
+          sizes="(max-width: 480px) 100vw,
+           (max-width: 768px) 100vw,
+           (max-width: 1024px) 90vw,
+           (max-width: 1440px) 80vw,
+           60vw"
         />
+
+        <!-- JPEG fallback -->
         <source
-          :srcset="`${block.src}@1x.jpg 1x, ${block.src}@2x.jpg 2x, ${block.src}@3x.jpg 3x`"
+          :srcset="`
+      ${block.src}-480.jpg 480w,
+      ${block.src}-768.jpg 768w,
+      ${block.src}-1024.jpg 1024w,
+      ${block.src}-1440.jpg 1440w,
+      ${block.src}-1920.jpg 1920w
+    `"
           type="image/jpeg"
+          sizes="(max-width: 480px) 100vw,
+           (max-width: 768px) 100vw,
+           (max-width: 1024px) 90vw,
+           (max-width: 1440px) 80vw,
+           60vw"
         />
+
+        <!-- fallback зображення -->
         <img
-          :src="`${block.src}@2x.jpg`"
+          :src="`${block.src}-1024.jpg`"
           :alt="block.alt || translatedProduct.name"
           class="product-image"
           loading="lazy"
+          decoding="async"
+          width="auto"
+          height="auto"
         />
       </picture>
 
-      <!-- Заголовок підрозділу -->
-      <h2 v-else-if="block.type === 'text-title'" class="section-title">
+      <h2 v-if="block.type === 'text-title'" class="section-title">
         {{ block.title }}
       </h2>
-
-      <!-- Абзац тексту -->
       <p v-else-if="block.type === 'text'" class="text-paragraph">
         {{ block.content }}
       </p>
-
-      <!-- Заголовок списку -->
       <h3 v-else-if="block.type === 'list-title'" class="list-title">
         {{ block.title }}
       </h3>
-
-      <!-- Список -->
       <ul v-else-if="block.type === 'list'" class="review-list">
         <li v-for="(item, i) in block.items" :key="i">
           <span class="checkmark">✓</span>
@@ -54,7 +75,7 @@
     </div>
   </div>
 
-  <p v-else-if="isProductPage && !translatedProduct" class="not-found">
+  <p v-else-if="isProductPage" class="not-found">
     {{ $t("not_found") }}
   </p>
 </template>
@@ -62,15 +83,78 @@
 <script setup>
 definePageMeta({ layout: "product" })
 
-import { useRoute } from "vue-router"
-import { useI18n } from "vue-i18n"
-import { computed, watchEffect, onMounted, nextTick } from "vue"
-import { useHead, useRuntimeConfig } from "#imports"
-import gsap from "gsap"
-import ScrollTrigger from "gsap/ScrollTrigger"
+import { computed, watch, onMounted, nextTick } from "vue"
+import {
+  useHead,
+  useRuntimeConfig,
+  useRoute,
+  useFetch,
+  useI18n,
+} from "#imports"
 
-gsap.registerPlugin(ScrollTrigger)
-const animateTextFill = () => {
+const route = useRoute()
+const { locale } = useI18n()
+const config = useRuntimeConfig()
+const lang = locale.value
+
+const isProductPage = computed(() =>
+  route.name?.toString().includes("products-slug")
+)
+
+const slug = computed(() => route.params.slug)
+
+const { data: productData } = await useFetch(() =>
+  slug.value ? `/api/product/${slug.value}` : null
+)
+
+const translatedProduct = computed(() => {
+  if (!productData.value) return null
+  const translations = productData.value.translations?.[lang]
+  if (!translations) return null
+
+  return {
+    ...productData.value,
+    ...translations,
+  }
+})
+
+// SEO
+const baseUrl =
+  config.public.siteUrl?.replace(/\/$/, "") || "https://example.com"
+const urlPrefix = lang !== "ua" ? `/${lang}` : ""
+
+watch(
+  () => translatedProduct.value,
+  (product) => {
+    if (!product) return
+
+    const title = product.title || product.name
+    const description = product.description || ""
+    const ogUrl = `${baseUrl}${urlPrefix}/products/${product.slug}`
+    const ogImage = `${baseUrl}/images/cover.jpg`
+
+    useHead({
+      title,
+      meta: [
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:image", content: ogImage },
+        { property: "og:url", content: ogUrl },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: ogImage },
+      ],
+      htmlAttrs: { lang },
+    })
+  },
+  { immediate: true }
+)
+
+const animateTextFill = async () => {
+  const gsap = (await import("gsap")).default
   gsap.to(".text-fill", {
     duration: 2,
     ease: "power2.inOut",
@@ -78,60 +162,16 @@ const animateTextFill = () => {
     backgroundPosition: "100% 0",
   })
 }
-const route = useRoute()
-const { locale } = useI18n()
-
-const isProductPage = computed(() =>
-  route.name?.toString().includes("products-slug")
-)
-
-const { data: productData } = await useFetch(
-  () => `/api/product/${route.params.slug}`
-)
-
-const translatedProduct = computed(() => {
-  if (!productData.value) return null
-  const translations = productData.value.translations?.[locale.value]
-  return {
-    ...translations,
-    ...productData.value,
-  }
-})
-
-const lang = locale.value
-const config = useRuntimeConfig()
-const baseUrl =
-  config.public.siteUrl?.replace(/\/$/, "") || "https://example.com"
-const urlPrefix = lang !== "ua" ? `/${lang}` : ""
-
-watchEffect(() => {
-  if (!translatedProduct.value) return
-
-  const title = translatedProduct.value.title || translatedProduct.value.name
-  const description = translatedProduct.value.description || ""
-  const ogUrl = `${baseUrl}${urlPrefix}/products/${translatedProduct.value.slug}`
-  const ogImage = `${baseUrl}/images/cover.jpg`
-
-  useHead({
-    title,
-    meta: [
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:image", content: ogImage },
-      { property: "og:url", content: ogUrl },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-      { name: "twitter:image", content: ogImage },
-    ],
-    htmlAttrs: { lang },
-  })
-})
 
 onMounted(async () => {
+  if (!process.client) return
+
   await nextTick()
+
+  const gsap = (await import("gsap")).default
+  const ScrollTrigger = (await import("gsap/ScrollTrigger")).default
+  gsap.registerPlugin(ScrollTrigger)
+
   gsap.utils.toArray(".review-block").forEach((el) => {
     gsap.from(el, {
       opacity: 0,
@@ -154,12 +194,16 @@ onMounted(async () => {
       gsap.to(el, { scale: 1, duration: 0.3 })
     })
   })
+
+  gsap.set(".text-fill", { x: "-100%", backgroundPosition: "0% 0" })
   animateTextFill()
 })
+
 watch(
   () => translatedProduct.value,
-  (newVal) => {
-    if (newVal) {
+  async (newVal) => {
+    if (newVal && process.client) {
+      const gsap = (await import("gsap")).default
       gsap.set(".text-fill", { x: "-100%", backgroundPosition: "0% 0" })
       animateTextFill()
     }

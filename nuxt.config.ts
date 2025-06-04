@@ -3,6 +3,7 @@ export default defineNuxtConfig({
   typescript: {
     shim: false,
   },
+  ssr: true,
   devtools: { enabled: false },
   css: ["@/assets/styles/main.scss", "swiper/css"],
   // vite: {
@@ -23,10 +24,10 @@ export default defineNuxtConfig({
     "nuxt-gtag",
     "@nuxt/image",
   ],
-  image: {
-    quality: 80,
-    densities: [1, 2, 3],
-  },
+  // image: {
+  //   quality: 80,
+  //   densities: [1, 2, 3],
+  // },
   site: {
     // або вручну звідси підтягни
     url: process.env.NUXT_PUBLIC_SITE_URL || "https://example.com",
@@ -139,6 +140,19 @@ export default defineNuxtConfig({
     },
     // підтягнеться з NUXT_SITE_NAME, доступне лише на сервері
     siteName: process.env.NUXT_SITE_NAME || "Default Site Name",
+  },
+  nitro: {
+    preset: "static", //"node" — серверний режим (SSR) | "static"— повністю статичний сайт (SSG)
+    prerender: {
+      // Вкажи тут усі маршрути, які потрібно обов’язково зберегти як HTML
+      routes: [
+        // "/", // index.html
+        // "/about", // about/index.html
+      ],
+    },
+    logLevel: "debug",
+    // Це примусово виведе помилки під час SSR
+    errorHandler: "~/server/error-handler",
   },
   devServer: {
     host: "0.0.0.0", // дозволяє доступ з інших пристроїв у мережі

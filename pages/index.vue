@@ -6,11 +6,56 @@
       :key="product.slug"
       class="product-item"
       :class="{ reverse: index % 2 !== 0 }"
-      ref="items"
+      :ref="setItemRefs"
     >
       <div class="product-image">
         <NuxtLink :to="localePath(`/products/${product.slug}`)">
-          <img :src="product.image" :alt="product.name" />
+          <picture>
+            <!-- WebP версії -->
+            <source
+              :srcset="`
+      ${product.image}-480.webp 480w,
+      ${product.image}-768.webp 768w,
+      ${product.image}-1024.webp 1024w,
+      ${product.image}-1440.webp 1440w,
+
+    `"
+              type="image/webp"
+              sizes="(max-width: 480px) 100vw,
+           (max-width: 768px) 100vw,
+           (max-width: 1024px) 90vw,
+           (max-width: 1440px) 50vw,
+           60vw"
+            />
+
+            <!-- JPEG fallback -->
+            <source
+              :srcset="`
+      ${product.image}-480.png 480w,
+      ${product.image}-768.png 768w,
+      ${product.image}-1024.png 1024w,
+      ${product.image}-1440.png 1440w,
+
+    `"
+              type="image/png"
+              sizes="(max-width: 480px) 100vw,
+           (max-width: 768px) 100vw,
+           (max-width: 1024px) 90vw,
+           (max-width: 1440px) 50vw,
+           60vw"
+            />
+
+            <!-- fallback зображення -->
+            <img
+              :src="`${product.image}-1024.png`"
+              :alt="product.name || translatedProduct.name"
+              class="product-image"
+              loading="lazy"
+              decoding="async"
+              width="auto"
+              height="auto"
+            />
+          </picture>
         </NuxtLink>
       </div>
       <div class="product-content">
@@ -23,8 +68,8 @@
         <NuxtLink
           :to="localePath(`/products/${product.slug}`)"
           class="read-more"
-          >{{ $t("page.next") }}
-
+        >
+          {{ $t("page.next") }}
           <svg
             class="icon"
             width="16"
@@ -47,19 +92,32 @@
 </template>
 
 <script setup>
-import { ref, watchEffect, onMounted } from "vue"
+import { ref, watchEffect, onMounted, nextTick } from "vue"
 import { useI18n } from "vue-i18n"
-import gsap from "gsap"
-import ScrollTrigger from "gsap/ScrollTrigger"
 
-gsap.registerPlugin(ScrollTrigger)
+const itemRefs = ref([])
+
+function setItemRefs(el) {
+  if (el) itemRefs.value.push(el)
+}
 
 const { locale } = useI18n()
 const localePath = useLocalePath()
-const { data: rawProducts } = await useFetch("/api/product")
 const translatedProducts = ref([])
 
+// Завантаження продуктів
+const { data: rawProducts } = await useAsyncData("products", async () => {
+  try {
+    return await $fetch("/api/product")
+  } catch (e) {
+    console.error("Помилка при fetch:", e)
+    return []
+  }
+})
+
+// Формування локалізованого масиву
 watchEffect(() => {
+  itemRefs.value = []
   if (!rawProducts.value) return
 
   translatedProducts.value = rawProducts.value.map((product) => {
@@ -74,12 +132,18 @@ watchEffect(() => {
   })
 })
 
-// GSAP анімація
-const items = ref([])
+// Анімація GSAP
+onMounted(async () => {
+  if (!process.client) return
 
-onMounted(() => {
-  // Кожен елемент анімуємо окремо при появі
-  items.value.forEach((el, i) => {
+  const gsap = (await import("gsap")).default
+  const ScrollTrigger = (await import("gsap/ScrollTrigger")).default
+  gsap.registerPlugin(ScrollTrigger)
+
+  await nextTick()
+
+  itemRefs.value.forEach((el, i) => {
+    if (!el) return
     gsap.from(el, {
       opacity: 0,
       y: 60,
@@ -110,7 +174,6 @@ onMounted(() => {
     text-align: center;
     font-size: 2.2rem; // fallback
     font-size: clamp(1.8rem, 5vw, 2.8rem);
-    margin-bottom: 2rem;
     color: #cc2a68;
   }
 

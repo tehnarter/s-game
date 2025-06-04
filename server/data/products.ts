@@ -1,7 +1,7 @@
 export const products = [
   {
     slug: "lovense-lush-3-plus",
-    image: "/images/lush3.avif",
+    image: "/images/lush3/lush3",
     translations: {
       ua: {
         name: "Lovense Lush 3+",
@@ -547,7 +547,7 @@ export const products = [
   },
   {
     slug: "we-vibe-jive-2",
-    image: "/images/jive2.jpg",
+    image: "/images/jive2/jive2",
     translations: {
       ua: {
         name: "We-Vibe Jive 2",
@@ -1017,7 +1017,7 @@ export const products = [
   },
   {
     slug: "ohmibod-esca-2",
-    image: "/images/esca2.jpg",
+    image: "/images/esca2/esca2",
     translations: {
       ua: {
         name: "OhMiBod Esca 2",
@@ -1463,7 +1463,7 @@ export const products = [
   },
   {
     slug: "svakom-ella-neo",
-    image: "/images/ella.jpg",
+    image: "/images/ella-neo/ella",
     translations: {
       ua: {
         name: "Svakom Ella Neo",
@@ -1907,7 +1907,7 @@ export const products = [
   },
   {
     slug: "lelo-lyla-2",
-    image: "/images/lyla2.jpg",
+    image: "/images/lyla2/lyla",
     translations: {
       ua: {
         name: "Lelo Lyla 2",
