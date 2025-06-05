@@ -1,10 +1,12 @@
 <template>
-  <div class="wrapper">
-    <AppHeader />
-    <main class="main">
-      <NuxtPage />
-    </main>
-    <AppFooter />
+  <div class="layout">
+    <div class="wrapper">
+      <AppHeader />
+      <main class="main">
+        <NuxtPage />
+      </main>
+      <AppFooter />
+    </div>
   </div>
 </template>
 

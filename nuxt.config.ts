@@ -35,7 +35,7 @@ export default defineNuxtConfig({
   },
 
   gtag: {
-    // id: "G-EFSP2Y6YBS", // 🔁 Увімкни, коли отримаєш ID від Google Analytics
+    id: "G-JG1L7X0JBC", // 🔁 Увімкни, коли отримаєш ID від Google Analytics
   },
 
   app: {
@@ -43,47 +43,12 @@ export default defineNuxtConfig({
     // pageTransition: { name: "page", mode: "out-in" },
     head: {
       charset: "utf-8",
-      title: "Game",
-      htmlAttrs: {
-        lang: "en",
-      },
+
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         {
           name: "theme-color",
           content: "#0e0e0e",
-        },
-        {
-          name: "twitter:card",
-          content: "summary_large_image",
-        },
-        {
-          property: "og:image:width",
-          content: "600",
-        },
-        {
-          property: "og:image:height",
-          content: "314",
-        },
-        {
-          property: "og:image:type",
-          content: "image/jpeg",
-        },
-        {
-          property: "og:site_name",
-          content: "Project Title",
-        },
-        {
-          property: "og:type",
-          content: "website",
-        },
-        {
-          name: "title",
-          content: "Title",
-        },
-        {
-          name: "description",
-          content: "Description",
         },
       ],
       link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
@@ -132,6 +97,9 @@ export default defineNuxtConfig({
     fallback: "light",
     classSuffix: "",
     storageKey: "nuxt-color-mode",
+  },
+  routeRules: {
+    "/.well-known/**": { redirect: "/" }, // або return 404
   },
   runtimeConfig: {
     public: {

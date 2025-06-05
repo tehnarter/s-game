@@ -1,6 +1,6 @@
 <template>
-  <div class="wrapper">
-    <div class="def-layouts-bg">
+  <div class="layout">
+    <div class="wrapper wrapper-bg">
       <AppHeader />
       <main class="main">
         <NuxtPage />
@@ -11,7 +11,7 @@
 </template>
 
 <style scoped lang="scss">
-.def-layouts-bg {
+.wrapper-bg {
   background-color: var(--themes-bg-layouts);
   transition: background-color 3s ease;
 }

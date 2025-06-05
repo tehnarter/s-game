@@ -131,7 +131,7 @@ watch(
     const title = product.title || product.name
     const description = product.description || ""
     const ogUrl = `${baseUrl}${urlPrefix}/products/${product.slug}`
-    const ogImage = `${baseUrl}/images/cover.jpg`
+    const ogImage = `${baseUrl}/images/preview.jpg`
 
     useHead({
       title,

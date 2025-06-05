@@ -48,7 +48,7 @@
             <!-- fallback зображення -->
             <img
               :src="`${product.image}-1024.png`"
-              :alt="product.name || translatedProduct.name"
+              :alt="product.name"
               class="product-image"
               loading="lazy"
               decoding="async"
@@ -101,9 +101,10 @@ function setItemRefs(el) {
   if (el) itemRefs.value.push(el)
 }
 
-const { locale } = useI18n()
 const localePath = useLocalePath()
 const translatedProducts = ref([])
+const { t, locale } = useI18n()
+const lang = locale.value
 
 // Завантаження продуктів
 const { data: rawProducts } = await useAsyncData("products", async () => {
@@ -157,6 +158,37 @@ onMounted(async () => {
       },
     })
   })
+})
+
+const config = useRuntimeConfig()
+const baseUrl =
+  config.public.siteUrl?.replace(/\/$/, "") || "https://example.com"
+// Додаємо префікс до URL лише якщо мова НЕ українська
+const urlPrefix = lang !== "ua" ? `/${lang}` : ""
+const ogUrl = `${baseUrl}${urlPrefix}/`
+const Image = `${baseUrl}/images/preview.jpg` //1200×630px
+useHead({
+  title: t("seo.title"),
+  meta: [
+    { name: "description", content: t("seo.description") },
+    { name: "keywords", content: t("seo.keywords") },
+
+    // Open Graph
+    { property: "og:title", content: t("og.title") },
+    { property: "og:description", content: t("og.description") },
+    { property: "og:image", content: Image },
+    { property: "og:url", content: ogUrl },
+    { property: "og:type", content: "website" },
+
+    // Twitter
+    { name: "twitter:card", content: t("twitter.card") },
+    { name: "twitter:title", content: t("twitter.title") },
+    { name: "twitter:description", content: t("twitter.description") },
+    { name: "twitter:image", content: Image },
+  ],
+  htmlAttrs: {
+    lang,
+  },
 })
 </script>
 

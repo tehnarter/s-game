@@ -1,17 +1,17 @@
 {
   "seo": {
-    "title": "Smartphone Reviews 2025 – TOP 10 Models",
-    "description": "Detailed reviews, specifications, and photos of smartphones.",
-    "keywords": "smartphone reviews, top 10 phones, 2025, iPhone, Samsung, specs"
+    "title": "Top 5 Vibrators of 2025 – Review of the Best Models",
+    "description": "Comparison, features, and real impressions of the best vibrators of 2025. Discover the top 5 models.",
+    "keywords": "top 5 vibrators, vibrators 2025, sex toy reviews, intimate gadgets, best vibrators for couples"
   },
   "og": {
-    "title": "Smartphone Reviews 2025 – TOP 10 Models",
-    "description": "Detailed reviews, specifications, and photos of smartphones."
+    "title": "Top 5 Vibrators – Best Models of 2025",
+    "description": "Choose the best vibrator with us – a complete review of models with specifications."
   },
   "twitter": {
     "card": "summary_large_image",
-    "title": "Smartphone Reviews 2025 – TOP 10 Models",
-    "description": "Detailed reviews, specifications, and photos of smartphones."
+    "title": "Top 5 Vibrators – Best Models of 2025",
+    "description": "Explore the best intimate toys of 2025: find your perfect vibrator."
   },
   "toggleTheme": "Toggle theme",
   "footer": {
@@ -23,5 +23,10 @@
   "page": {
     "title": "Top 5 Vibrators of 2025",
     "next": "Read more"
+  },
+  "age-check": {
+    "text": "Are you 18 or older?",
+    "yes": "Yes",
+    "no": "No"
   }
 }

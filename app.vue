@@ -1,4 +1,5 @@
 <template>
+  <AgeGate />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>

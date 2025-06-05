@@ -8,11 +8,10 @@ body {
   // user-select: none; //Забороняє користувачеві виділяти текст
   -webkit-user-drag: none;
   font-family: var(--font-main);
-
   font-size: calc(
     var(--base-font-size) / 16 * 100%
-  ); //Встановлюємо базу в % — це дає доступність
-  overscroll-behavior: none; // наприклад: 87.5% якщо $base-font-size: 14;
+  ); //  Встановлюємо базу в % — це дає доступність наприклад: 87.5% якщо $base-font-size: 14;
+  overscroll-behavior: none;
   background-color: var(--themes-bg);
   color: var(--themes-text);
   transition:

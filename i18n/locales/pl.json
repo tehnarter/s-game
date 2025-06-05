@@ -1,17 +1,17 @@
 {
   "seo": {
-    "title": "Recenzje smartfonów 2025 – TOP 10 modeli",
-    "description": "Szczegółowe recenzje, specyfikacje i zdjęcia smartfonów.",
-    "keywords": "recenzja smartfonów, top 10 telefonów, 2025, iPhone, samsung, specyfikacja"
+    "title": "TOP 5 wibratorów 2025 roku – przegląd najlepszych modeli",
+    "description": "Porównanie, cechy i prawdziwe wrażenia z użytkowania najlepszych wibratorów 2025 roku. Odkryj TOP 5 modeli.",
+    "keywords": "top 5 wibratorów, wibratory 2025, recenzje gadżetów erotycznych, zabawki intymne, najlepsze wibratory dla par"
   },
   "og": {
-    "title": "Recenzje smartfonów 2025 – TOP 10 modeli",
-    "description": "Szczegółowe recenzje, specyfikacje i zdjęcia smartfonów."
+    "title": "TOP 5 wibratorów – najlepsze modele 2025 roku",
+    "description": "Wybierz najlepszy wibrator z nami – pełny przegląd modeli i ich specyfikacji."
   },
   "twitter": {
     "card": "summary_large_image",
-    "title": "Recenzje smartfonów 2025 – TOP 10 modeli",
-    "description": "Szczegółowe recenzje, specyfikacje i zdjęcia smartfonów."
+    "title": "TOP 5 wibratorów – najlepsze modele 2025 roku",
+    "description": "Przegląd najlepszych gadżetów intymnych 2025 roku: znajdź swój idealny wibrator."
   },
   "toggleTheme": "Zmień motyw",
   "footer": {
@@ -22,5 +22,10 @@
   "page": {
     "title": "Top 5 Wibratorów 2025",
     "next": "Czytaj dalej"
+  },
+  "age-check": {
+    "text": "Czy masz ukończone 18 lat?",
+    "yes": "Tak",
+    "no": "Nie"
   }
 }
