@@ -32,6 +32,7 @@ export default defineNuxtConfig({
     // або вручну звідси підтягни
     url: process.env.NUXT_PUBLIC_SITE_URL || "https://example.com",
     name: process.env.NUXT_SITE_NAME || "Default Site Name",
+    trailingSlash: true, // шляхи з / в sitemap
   },
 
   gtag: {
@@ -40,7 +41,9 @@ export default defineNuxtConfig({
 
   app: {
     layoutTransition: { name: "layout", mode: "out-in" },
+
     // pageTransition: { name: "page", mode: "out-in" },
+
     head: {
       charset: "utf-8",
 
@@ -97,6 +100,13 @@ export default defineNuxtConfig({
     fallback: "light",
     classSuffix: "",
     storageKey: "nuxt-color-mode",
+  },
+  experimental: {
+    defaults: {
+      nuxtLink: {
+        trailingSlash: "append", // або 'remove' — маршрут без /
+      },
+    },
   },
   routeRules: {
     "/.well-known/**": { redirect: "/" }, // або return 404

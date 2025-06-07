@@ -159,16 +159,13 @@ onMounted(async () => {
     })
   })
 })
-
+const route = useRoute()
 const config = useRuntimeConfig()
-const baseUrl =
-  config.public.siteUrl?.replace(/\/$/, "") || "https://example.com"
-// Додаємо префікс до URL лише якщо мова НЕ українська
-const urlPrefix = lang !== "ua" ? `/${lang}` : ""
-const ogUrl = `${baseUrl}${urlPrefix}/`
-const Image = `${baseUrl}/images/preview.jpg` //1200×630px
+const ogUrl = `${config.public.siteUrl}${route.fullPath}`
+const Image = `${config.public.siteUrl}/images/preview.jpg` //1200×630px
 useHead({
   title: t("seo.title"),
+  link: [{ rel: "canonical", href: ogUrl }],
   meta: [
     { name: "description", content: t("seo.description") },
     { name: "keywords", content: t("seo.keywords") },
@@ -198,7 +195,7 @@ useHead({
 
 .top-products {
   padding: 2rem; // fallback
-  padding: clamp(1rem, 5vw, 3rem);
+  padding: clamp(0.8rem, 4vw, 2rem);
   max-width: 1200px;
   margin: 0 auto;
 

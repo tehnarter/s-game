@@ -24,7 +24,7 @@ const currentLocale = computed({
 
 <style scoped lang="scss">
 .language-select {
-  padding: 0.5rem; // p-2
+  padding: 0.2rem; // p-2
 
   border-radius: 0.25rem; // rounded
 

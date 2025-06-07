@@ -19,7 +19,12 @@ h6 {
   font-family: var(--font-heading);
   font-weight: 500;
 }
-
+p {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
 // font-size, line-height	rem / clamp()	Масштабується з налаштуваннями браузера. Доступно для користувача.
 
 // margin, padding	rem / em / clamp	Відносно шрифту — зручно для збереження ритму між блоками.

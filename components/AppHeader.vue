@@ -96,7 +96,7 @@ const isGamePage = computed(() =>
     }
 
     .back-button {
-      padding: 0.3rem 0.75rem;
+      padding: 0.1rem 0.5rem;
       font-size: 0.9rem;
       font-weight: 500;
       border-radius: 6px;
@@ -118,7 +118,7 @@ const isGamePage = computed(() =>
   .switchers {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.8rem;
   }
 }
 </style>

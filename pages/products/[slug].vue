@@ -94,7 +94,7 @@ import {
 
 const route = useRoute()
 const { locale } = useI18n()
-const config = useRuntimeConfig()
+
 const lang = locale.value
 
 const isProductPage = computed(() =>
@@ -119,22 +119,23 @@ const translatedProduct = computed(() => {
 })
 
 // SEO
-const baseUrl =
-  config.public.siteUrl?.replace(/\/$/, "") || "https://example.com"
-const urlPrefix = lang !== "ua" ? `/${lang}` : ""
+// const baseUrl =
 
 watch(
   () => translatedProduct.value,
   (product) => {
     if (!product) return
+    const route = useRoute()
+    const config = useRuntimeConfig()
 
     const title = product.title || product.name
     const description = product.description || ""
-    const ogUrl = `${baseUrl}${urlPrefix}/products/${product.slug}`
-    const ogImage = `${baseUrl}/images/preview.jpg`
+    const ogUrl = `${config.public.siteUrl}${route.fullPath}`
+    const ogImage = `${config.public.siteUrl}/images/preview.jpg`
 
     useHead({
       title,
+      link: [{ rel: "canonical", href: ogUrl }],
       meta: [
         { name: "description", content: description },
         { property: "og:title", content: title },

@@ -1,7 +1,7 @@
 <template>
   <footer class="app-footer">
     <div class="footer-content">
-      <span>© {{ new Date().getFullYear() }} Mobile Reviews</span>
+      <span>© {{ new Date().getFullYear() }} Reviews</span>
       <span>{{ $t("footer.rights") }}</span>
     </div>
   </footer>
